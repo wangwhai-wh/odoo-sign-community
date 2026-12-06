@@ -19,8 +19,8 @@ lightweight replacement:
 * Audit trail: signature image, signing date, signer IP and state flow
 * Two access levels: Sign User / Sign Manager, records isolated per company
 """,
-    'author': 'Odoo Community Extension',
-    'website': 'https://www.odoo.com',
+    'author': 'wangwhai-wh',
+    'website': 'https://github.com/wangwhai-wh/odoo-sign-community',
     'license': 'LGPL-3',
     'depends': ['base', 'web'],
     'data': [
