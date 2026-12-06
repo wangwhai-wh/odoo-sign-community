@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_sign_root"
+              name="Signature"
+              sequence="61"
+              web_icon="sign_community,static/description/icon.png"
+              groups="sign_community.group_sign_user"/>
+
+    <menuitem id="menu_sign_request"
+              name="Signature Request"
+              parent="menu_sign_root"
+              action="action_sign_request"
+              sequence="10"/>
+
+    <menuitem id="menu_sign_template"
+              name="Signature Template"
+              parent="menu_sign_root"
+              action="action_sign_template"
+              sequence="20"
+              groups="sign_community.group_sign_manager"/>
+
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_sign_template_user,sign.template user,sign.template,sign_community.group_sign_user,r,
+access_sign_template_manager,sign.template manager,sign.template,sign_community.group_sign_manager,crud,
+access_sign_request_user,sign.request user,sign.request,sign_community.group_sign_user,cru,
+access_sign_request_manager,sign.request manager,sign.request,sign_community.group_sign_manager,crud,
+rule_sign_template_company,sign.template multi-company,sign.template,,crud,"[('company_id', 'in', company_ids)]"
+rule_sign_request_company,sign.request multi-company,sign.request,,crud,"[('company_id', 'in', company_ids)]"

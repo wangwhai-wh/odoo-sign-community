@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="sign_public_layout" name="Signing Page Layout">
+        &lt;!DOCTYPE html&gt;
+        <html lang="zh-CN">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title t-out="sign_request.subject"/>
+                <style>
+                    :root { color-scheme: light; }
+                    * { box-sizing: border-box; }
+                    body {
+                        margin: 0;
+                        padding: 24px 16px 48px;
+                        background: #eef1f3;
+                        color: #1f2d36;
+                        font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+                        font-size: 15px;
+                        line-height: 1.6;
+                    }
+                    .wrap { max-width: 720px; margin: 0 auto; }
+                    .head { text-align: center; margin-bottom: 20px; }
+                    .head h1 { font-size: 22px; margin: 0 0 6px; color: #21343e; }
+                    .head .meta { color: #6b7c88; font-size: 13px; margin: 0; }
+                    .card {
+                        background: #fff;
+                        border-radius: 14px;
+                        padding: 24px;
+                        box-shadow: 0 8px 28px rgba(33, 52, 62, .10);
+                    }
+                    .card + .card { margin-top: 16px; }
+                    label { display: block; font-weight: 600; margin: 16px 0 8px; font-size: 13px; color: #44535d; }
+                    label:first-of-type { margin-top: 0; }
+                    input[type="text"] {
+                        width: 100%; padding: 10px 12px; border: 1px solid #d3dbe0;
+                        border-radius: 8px; font-size: 15px; background: #fbfcfd;
+                    }
+                    input[type="text"]:focus { outline: 2px solid #7fa8b8; border-color: #7fa8b8; }
+                    .pad {
+                        position: relative; border: 1px dashed #b9c6ce; border-radius: 10px;
+                        background: #fbfcfd; overflow: hidden; touch-action: none;
+                    }
+                    .pad canvas { display: block; width: 100%; height: 200px; cursor: crosshair; }
+                    .pad .hint {
+                        position: absolute; inset: 0; display: flex; align-items: center;
+                        justify-content: center; color: #a9b6be; font-size: 14px;
+                        pointer-events: none;
+                    }
+                    .pad.drawn .hint { display: none; }
+                    .row { display: flex; gap: 12px; margin-top: 16px; align-items: center; }
+                    button {
+                        padding: 11px 22px; border-radius: 8px; border: 1px solid #d3dbe0;
+                        background: #fff; color: #44535d; font-size: 15px; cursor: pointer;
+                        font-family: inherit;
+                    }
+                    button.primary { background: #21343e; border-color: #21343e; color: #fff; }
+                    button.danger { background: #fff; border-color: #e3c4c4; color: #b5433f; }
+                    .row .spacer { flex: 1; }
+                    .err {
+                        background: #fdecec; color: #b5433f; border: 1px solid #f3cdcd;
+                        border-radius: 8px; padding: 10px 12px; margin-bottom: 16px; font-size: 14px;
+                    }
+                    .refuse-form { margin-top: 20px; padding-top: 18px; border-top: 1px solid #eef1f3; }
+                    .refuse-form .row { margin-top: 12px; }
+                    .state { text-align: center; padding: 8px 0 4px; }
+                    .state .icon { font-size: 42px; line-height: 1; }
+                    .state h2 { margin: 12px 0 6px; font-size: 20px; }
+                    .state p { color: #6b7c88; margin: 0; }
+                    .sign-img { max-width: 100%; border: 1px solid #eef1f3; border-radius: 8px; background: #fff; }
+                    .doc-view { margin-bottom: 20px; }
+                    .doc-view .label {
+                        font-size: 13px; color: #6b7c88; margin-bottom: 6px;
+                        text-transform: uppercase; letter-spacing: 0.04em;
+                    }
+                    .doc-view iframe {
+                        width: 100%; height: 520px; border: 1px solid #dfe6ea;
+                        border-radius: 8px; background: #fff;
+                    }
+                    .kv { margin-top: 18px; font-size: 13px; color: #6b7c88; }
+                    .kv div { display: flex; justify-content: space-between; padding: 4px 0; }
+                    .seal-row { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
+                    .seal-row img {
+                        width: 104px; height: 104px; object-fit: contain;
+                        border: 1px solid #eef1f3; border-radius: 10px; background: #fff;
+                    }
+                    .seal-row .note { font-size: 13px; color: #6b7c88; }
+                    .foot { text-align: center; color: #93a2ab; font-size: 12px; margin-top: 20px; }
+                </style>
+            </head>
+            <body>
+                <div class="wrap">
+                    <div class="head">
+                        <h1 t-out="sign_request.subject"/>
+                        <p class="meta">
+                            <span t-out="sign_request.name"/>
+                            ·
+                            Signer: <span t-out="sign_request.signer_name"/>
+                        </p>
+                    </div>
+                    <t t-call="sign_community.sign_body"/>
+                    <div class="foot">Powered by Odoo Sign (Community) · Do not forward this link</div>
+                </div>
+                <script src="/sign_community/static/src/js/sign_pad.js"></script>
+            </body>
+        </html>
+    </template>
+
+    <template id="sign_body" name="Content to Sign">
+        <t t-if="sign_request.state == 'signed'">
+            <div class="card">
+                <div class="state">
+                    <div class="icon">✅</div>
+                    <h2>Signature Completed</h2>
+                    <p>This file has been signed by <t t-out="sign_request.signer_name"/>. No further action is needed.</p>
+                </div>
+                <div class="kv">
+                    <div><span>Reference</span><span t-out="sign_request.name"/></div>
+                    <div><span>Signed on</span><span t-out="sign_request.signed_on"/></div>
+                </div>
+                <div style="margin-top:16px">
+                    <img class="sign-img" alt="Signature"
+                         t-attf-src="/sign/{{ sign_request.token }}/signature"/>
+                </div>
+                <div style="margin-top:16px; font-size:14px">
+                    <a t-attf-href="/sign/{{ sign_request.token }}/signed" target="_blank">Download the sealed file</a>
+                    <span style="color:#c3ccd1"> · </span>
+                    <a t-attf-href="/sign/{{ sign_request.token }}/document" target="_blank">View the original document</a>
+                </div>
+                <div class="kv" t-if="sign_request.signed_size">
+                    <div><span>Sealed file size</span><span t-out="sign_request.signed_size"/> </div>
+                </div>
+            </div>
+        </t>
+        <t t-elif="sign_request.state == 'refused'">
+            <div class="card">
+                <div class="state">
+                    <div class="icon">⛔</div>
+                    <h2>Signature Refused</h2>
+                    <p>This request has been refused. Contact the requester if you want to follow up.</p>
+                </div>
+                <div class="kv">
+                    <div><span>Refusal Reason</span><span t-out="sign_request.refuse_reason or 'Not provided'"/></div>
+                </div>
+            </div>
+        </t>
+        <t t-elif="sign_request.state == 'cancel'">
+            <div class="card">
+                <div class="state">
+                    <div class="icon">🚫</div>
+                    <h2>Request Cancelled</h2>
+                    <p>The requester cancelled this signature request.</p>
+                </div>
+            </div>
+        </t>
+        <t t-else="">
+            <div class="card">
+                <t t-if="error">
+                    <div class="err" t-out="error"/>
+                </t>
+                <form method="post" id="sign-form"
+                      t-attf-action="/sign/{{ sign_request.token }}/submit">
+                    <t t-if="sign_request.datas">
+                        <div class="doc-view">
+                            <div class="label">Document to Sign</div>
+                            <iframe t-attf-src="/sign/{{ sign_request.token }}/document"
+                                    title="Document to Sign"></iframe>
+                        </div>
+                    </t>
+                    <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                    <input type="hidden" name="signature" id="signature-input"/>
+                    <label for="signer_name">Signer Name</label>
+                    <input type="text" id="signer_name" name="signer_name" required="required"
+                           t-att-value="sign_request.signer_name"/>
+                    <t t-if="sign_request.party_a_seal or sign_request.party_a_name">
+                        <label>Party A Seal</label>
+                        <div class="seal-row" t-if="sign_request.party_a_seal">
+                            <img t-attf-src="/sign/{{ sign_request.token }}/seal" alt="Party A Seal"/>
+                            <div class="note">
+                                <div t-if="sign_request.party_a_name"><t t-out="sign_request.party_a_name"/></div>
+                                Uploaded by the requester. It is stamped on the sealing page added to the end of the signed file.
+                            </div>
+                        </div>
+                        <div class="seal-row" t-else="">
+                            <div class="note">The requester did not upload a company seal: the sealing page will only carry your signature.</div>
+                        </div>
+                    </t>
+                    <label>Handwritten signature</label>
+                    <div class="pad" id="sign-pad">
+                        <canvas id="sign-canvas"></canvas>
+                        <span class="hint" id="sign-hint">Sign here</span>
+                        <span id="sign-empty-msg" style="display:none">Please sign in the signature area first.</span>
+                    </div>
+                    <div class="row">
+                        <button type="button" id="sign-clear">Clear</button>
+                        <div class="spacer"/>
+                        <button type="submit" class="primary">Submit signature</button>
+                    </div>
+                </form>
+                <div class="refuse-form">
+                    <form method="post" t-attf-action="/sign/{{ sign_request.token }}/refuse">
+                        <input type="hidden" name="csrf_token" t-att-value="csrf_token"/>
+                        <div class="row">
+                            <input type="text" name="reason" placeholder="Refusal reason (optional)"/>
+                            <button type="submit" class="danger">Refuse to Sign</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="card" t-if="sign_request.message">
+                <label style="margin-top:0">Signing Instructions</label>
+                <div t-out="sign_request.message" style="white-space:pre-wrap"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="sign_page" name="Signing Page">
+        <t t-call="sign_community.sign_public_layout"/>
+    </template>
+
+    <template id="sign_done" name="Signing Result">
+        <t t-call="sign_community.sign_public_layout"/>
+    </template>
+
+</odoo>

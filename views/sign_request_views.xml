@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_sign_request_list" model="ir.ui.view">
+        <field name="name">sign.request.list</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <list string="Signature Request"
+                  decoration-success="state == 'signed'"
+                  decoration-warning="state == 'sent'"
+                  decoration-muted="state in ('cancel', 'refused')">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="signer_name"/>
+                <field name="signer_email"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'signed'"
+                       decoration-warning="state == 'sent'"
+                       decoration-info="state == 'draft'"
+                       decoration-danger="state == 'refused'"/>
+                <field name="signed_on"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sign_request_form" model="ir.ui.view">
+        <field name="name">sign.request.form</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <form string="Signature Request">
+                <header>
+                    <button name="action_send" type="object" string="Send"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_preview" type="object" string="Open Signing Page"
+                            invisible="not token"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'sent')"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state not in ('sent', 'refused', 'cancel')"/>
+                    <button name="action_download_file" type="object" string="Download Document"
+                            invisible="not datas"/>
+                    <button name="action_download_signed" type="object" string="Download Sealed Copy"
+                            class="btn-primary" invisible="not signed_datas"/>
+                    <button name="action_generate_signed_file" type="object" string="Rebuild Sealed Copy"
+                            invisible="state != 'signed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,signed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="subject" placeholder="e.g. 2026 employment contract signature"/>
+                            <field name="template_id"/>
+                            <field name="signer_name"/>
+                            <field name="signer_email" widget="email"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="signed_on" invisible="state != 'signed'"/>
+                            <field name="signed_ip" invisible="state != 'signed'"/>
+                            <separator invisible="state != 'signed'"/>
+                            <field name="signed_size" invisible="not signed_datas"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Document to Sign" name="file">
+                            <group>
+                                <field name="datas" filename="filename" widget="binary"/>
+                                <field name="filename" invisible="1"/>
+                            </group>
+                        </page>
+                        <page string="Signing Link" name="link">
+                            <group>
+                                <field name="sign_url" readonly="1"/>
+                                <field name="token" readonly="1" groups="base.group_no_one"/>
+                            </group>
+                            <div class="text-muted">
+                                The signer does not need to log in: opening the link is enough to sign. The result is written back to this request.
+                            </div>
+                        </page>
+                        <page string="Signature and Audit Trail" name="signature">
+                            <group>
+                                <field name="signature" widget="image" options="{'size': [0, 120]}"
+                                       invisible="state != 'signed'"/>
+                                <field name="refuse_reason" invisible="state != 'refused'"/>
+                            </group>
+                            <group>
+                                <separator string="Party A Seal"/>
+                                <field name="party_a_name" placeholder="e.g. Anhui XX Co., Ltd."/>
+                                <field name="party_a_seal" widget="image" options="{'size': [0, 120]}"/>
+                                <field name="signed_datas" filename="signed_filename" widget="binary"
+                                       invisible="not signed_datas"/>
+                                <field name="signed_filename" invisible="1"/>
+                                <field name="signed_size" invisible="not signed_datas"/>
+                            </group>
+                        </page>
+                        <page string="Description" name="message">
+                            <field name="message"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sign_request_search" model="ir.ui.view">
+        <field name="name">sign.request.search</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <search string="Signature Request">
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="signer_name"/>
+                <field name="partner_id"/>
+                <separator/>
+                <filter name="filter_draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_sent" string="To Sign" domain="[('state', '=', 'sent')]"/>
+                <filter name="filter_signed" string="Signed" domain="[('state', '=', 'signed')]"/>
+                <filter name="filter_refused" string="Refused" domain="[('state', '=', 'refused')]"/>
+                <separator/>
+                <filter name="filter_my" string="Initiated by me" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_user" string="Created by" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_date" string="Created on" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sign_request" model="ir.actions.act_window">
+        <field name="name">Signature Request</field>
+        <field name="res_model">sign.request</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_filter_sent': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first signature request</p>
+            <p>Pick a template, fill in the signer, send it and share the signing link.</p>
+        </field>
+    </record>
+
+</odoo>

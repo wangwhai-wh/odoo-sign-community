@@ -1,0 +1,665 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sign_community 20.0\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: sign_community
+#: model:ir.module.module,description:base.module_sign_community
+msgid ""
+"\n"
+"Sign (Community)\n"
+"================\n"
+"\n"
+"Odoo Community does not ship the enterprise Sign app. This module provides a\n"
+"lightweight replacement:\n"
+"\n"
+"* Templates: upload the document to sign (PDF / image) as a template\n"
+"* Signature requests: create a request from a template with a unique,\n"
+"  publicly reachable signing link\n"
+"* Online signing: the signer draws the signature in the browser canvas\n"
+"* Audit trail: signature image, signing date, signer IP and state flow\n"
+"* Two access levels: Sign User / Sign Manager, records isolated per company\n"
+msgstr ""
+"\n"
+"电子签名（社区版）\n"
+"==================\n"
+"\n"
+"Odoo 社区版不包含企业版的 Sign 应用，本模块提供一套轻量替代方案：\n"
+"\n"
+"* 签名模板：上传待签文件（PDF / 图片）作为模板\n"
+"* 签名请求：按模板发起请求，自动生成唯一签署链接（免登录访问）\n"
+"* 在线签名：签署人在浏览器中手写签名，画布签名后提交\n"
+"* 留痕：保存签名图片、签署时间、签署人 IP，单据状态自动流转\n"
+"* 两级权限：签名用户 / 签名管理员，记录按公司隔离\n"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid ". No further action is needed."
+msgstr " 签署，无需重复操作。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid ""
+"<span class=\"hint\" id=\"sign-hint\">Sign here</span>\n"
+"                        <span id=\"sign-empty-msg\" style=\"display:none\">Please sign in the signature area first.</span>"
+msgstr ""
+"<span class=\"hint\" id=\"sign-hint\">在此处手写签名</span>\n"
+"                        <span id=\"sign-empty-msg\" style=\"display:none\">请先在签名区手写签名。</span>"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "<span style=\"color:#c3ccd1\"> · </span>"
+msgstr ""
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "<span>Reference</span>"
+msgstr "<span>单号</span>"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "<span>Refusal Reason</span>"
+msgstr "<span>拒绝原因</span>"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "<span>Sealed file size</span>"
+msgstr "签署文件大小"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "<span>Signed on</span>"
+msgstr "<span>签署时间</span>"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "A signed request cannot be cancelled."
+msgstr "已签署的请求不能取消。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "A signed request cannot be reset to draft."
+msgstr "已签署的请求不能重置为草稿。"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__token
+msgid "Access Token"
+msgstr "访问令牌"
+
+#. module: sign_community
+#: model:ir.module.category,description:sign_community.module_category_sign
+msgid "Access rights for signature templates and signature requests"
+msgstr "签名模板与签名请求的访问权限"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__active
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__active
+msgid "Active"
+msgstr "启用"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_search
+msgid "Archived"
+msgstr "已归档"
+
+#. module: sign_community
+#: model:res.groups,comment:sign_community.group_sign_user
+msgid "Can create signature requests and view signing results"
+msgstr "可以发起签名请求并查看签署结果"
+
+#. module: sign_community
+#: model:res.groups,comment:sign_community.group_sign_manager
+msgid "Can manage signature templates and delete signature requests"
+msgstr "可以维护签名模板、删除签名请求"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Cancel"
+msgstr "取消"
+
+#. module: sign_community
+#: model:ir.model.fields.selection,name:sign_community.selection__sign_request__state__cancel
+msgid "Cancelled"
+msgstr "已取消"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Clear"
+msgstr "清除"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__company_id
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__company_id
+msgid "Company"
+msgstr "公司"
+
+#. module: sign_community
+#: model:ir.model.fields,help:sign_community.field_sign_template__party_a_seal
+msgid ""
+"Company stamp image (PNG or JPG). It is stamped on the sealing page appended"
+" to every signed document."
+msgstr "公司公章图片（PNG 或 JPG），会印在每份已签署文件末尾的盖章页上。"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__partner_id
+msgid "Contact"
+msgstr "关联联系人"
+
+#. module: sign_community
+#: model_terms:ir.actions.act_window,help:sign_community.action_sign_request
+msgid "Create your first signature request"
+msgstr "发起第一个签名请求"
+
+#. module: sign_community
+#: model_terms:ir.actions.act_window,help:sign_community.action_sign_template
+msgid "Create your first signature template"
+msgstr "创建第一个签名模板"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__create_uid
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__user_id
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__create_uid
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Created by"
+msgstr "创建人"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__create_date
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__create_date
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Created on"
+msgstr "创建日期"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__description
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_form
+msgid "Description"
+msgstr "说明"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__display_name
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__filename
+msgid "Document Filename"
+msgstr "待签文件名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__datas
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Document to Sign"
+msgstr "待签文件"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Download Document"
+msgstr "下载文件"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Download Sealed Copy"
+msgstr "下载盖章文件"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Download the sealed file"
+msgstr "下载已盖章的签署文件"
+
+#. module: sign_community
+#: model:ir.model.fields.selection,name:sign_community.selection__sign_request__state__draft
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Draft"
+msgstr "草稿"
+
+#. module: sign_community
+#: model:ir.module.category,name:sign_community.module_category_sign
+#: model:res.groups.privilege,name:sign_community.privilege_sign
+msgid "Electronic Signature"
+msgstr "电子签名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__filename
+msgid "File Name"
+msgstr "文件名"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Handwritten signature"
+msgstr "手写签名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__id
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Initiated by me"
+msgstr "我发起的"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid "Invalid signature image data, please sign again."
+msgstr "签名图片数据无效，请重新签名。"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__write_uid
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__write_uid
+msgid "Last Updated by"
+msgstr "最后更新人"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__write_date
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__write_date
+msgid "Last Updated on"
+msgstr "最后更新时间"
+
+#. module: sign_community
+#: model:res.groups,name:sign_community.group_sign_manager
+msgid "Manager"
+msgstr "管理员"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "New"
+msgstr "新建"
+
+#. module: sign_community
+#: model:res.groups.privilege,placeholder:sign_community.privilege_sign
+msgid "No"
+msgstr "否"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid "No reason given"
+msgstr "未填写原因"
+
+#. module: sign_community
+#: model:ir.module.module,summary:base.module_sign_community
+msgid ""
+"Online handwritten signature: templates, signing links and archived "
+"signature images"
+msgstr "在线手写签名：模板、签署链接、签名图片留档"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "Only draft signature requests can be sent."
+msgstr "只有草稿状态的签名请求可以发送。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "Only signed requests get a sealed copy."
+msgstr "只有已签署的请求才会生成盖章文件。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Open Signing Page"
+msgstr "打开签署页"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__party_a_name
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__party_a_name
+msgid "Party A Name"
+msgstr "甲方名称"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__party_a_seal
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__party_a_seal
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Party A Seal"
+msgstr "甲方公章"
+
+#. module: sign_community
+#: model_terms:ir.actions.act_window,help:sign_community.action_sign_request
+msgid ""
+"Pick a template, fill in the signer, send it and share the signing link."
+msgstr "选择模板、填写签署人，发送后把签署链接发给对方即可。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid "Please fill in the signer name."
+msgstr "请填写签署人姓名。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid "Please sign in the signature area first."
+msgstr "请先在签名区手写签名。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_form
+msgid "Purpose of the template, use cases, ..."
+msgstr "模板用途、适用场景等"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Rebuild Sealed Copy"
+msgstr "重新生成盖章文件"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__name
+msgid "Reference"
+msgstr "单号"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__refuse_reason
+msgid "Refusal Reason"
+msgstr "拒绝原因"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Refusal reason (optional)"
+msgstr "拒绝原因（可选）"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Refuse to Sign"
+msgstr "拒绝签署"
+
+#. module: sign_community
+#: model:ir.model.fields.selection,name:sign_community.selection__sign_request__state__refused
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Refused"
+msgstr "已拒绝"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Request Cancelled"
+msgstr "请求已取消"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__request_count
+msgid "Requests Count"
+msgstr "请求数量"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Reset to Draft"
+msgstr "重置为草稿"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__seal_filename
+msgid "Seal File Name"
+msgstr "公章文件名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__has_signed_file
+msgid "Sealed Copy"
+msgstr "盖章副本"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Send"
+msgstr "发送"
+
+#. module: sign_community
+#: model:ir.module.module,shortdesc:base.module_sign_community
+msgid "Sign (Community)"
+msgstr "电子签名（社区版）"
+
+#. module: sign_community
+#: model:ir.ui.menu,name:sign_community.menu_sign_root
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Signature"
+msgstr "签名"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Signature Completed"
+msgstr "签署完成"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signature_filename
+msgid "Signature Filename"
+msgstr "签名文件名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signature
+msgid "Signature Image"
+msgstr "签名图片"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Signature Refused"
+msgstr "已拒绝签署"
+
+#. module: sign_community
+#: model:ir.actions.act_window,name:sign_community.action_sign_request
+#: model:ir.model,name:sign_community.model_sign_request
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__request_ids
+#: model:ir.ui.menu,name:sign_community.menu_sign_request
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_list
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Signature Request"
+msgstr "签名请求"
+
+#. module: sign_community
+#: model:ir.actions.act_window,name:sign_community.action_sign_template
+#: model:ir.model,name:sign_community.model_sign_template
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__template_id
+#: model:ir.ui.menu,name:sign_community.menu_sign_template
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_form
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_list
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_search
+msgid "Signature Template"
+msgstr "签名模板"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Signature and Audit Trail"
+msgstr "签名与留痕"
+
+#. module: sign_community
+#: model:ir.model.fields.selection,name:sign_community.selection__sign_request__state__signed
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Signed"
+msgstr "已签署"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signed_datas
+msgid "Signed Document"
+msgstr "签署后文件"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signed_filename
+msgid "Signed Filename"
+msgstr "签署文件名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signed_ip
+msgid "Signed IP"
+msgstr "签署 IP"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signed_size
+msgid "Signed Size (bytes)"
+msgstr "签署文件大小（字节）"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signed_on
+msgid "Signed on"
+msgstr "签署时间"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signer_email
+msgid "Signer Email"
+msgstr "签署人邮箱"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__signer_name
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Signer Name"
+msgstr "签署人姓名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Signing Instructions"
+msgstr "签署说明"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__sign_url
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "Signing Link"
+msgstr "签署链接"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__state
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "Status"
+msgstr "状态"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__subject
+msgid "Subject"
+msgstr "主题"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "Submit signature"
+msgstr "提交签名"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__datas
+msgid "Template File"
+msgstr "模板文件"
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_template__name
+msgid "Template Name"
+msgstr "模板名称"
+
+#. module: sign_community
+#: model:ir.model.constraint,message:sign_community.constraint_sign_request_token_uniq
+msgid "The access token must be unique."
+msgstr "访问令牌必须唯一。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "The requester cancelled this signature request."
+msgstr "发起人已取消该签名请求。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid ""
+"The requester did not upload a company seal: the sealing page will only "
+"carry your signature."
+msgstr "发起方未上传公章，盖章页只显示您的签名。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid ""
+"The sealed copy could not be generated: the file must be a PDF and both "
+"reportlab and pypdf have to be available on the server."
+msgstr "无法生成盖章文件：文件必须是 PDF，且服务器上需安装 reportlab 与 pypdf。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid ""
+"The signer does not need to log in: opening the link is enough to sign. The "
+"result is written back to this request."
+msgstr "签署人无需登录，打开链接即可手写签名；签署结果会回写到本单。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "This file has been signed by"
+msgstr "该文件已由"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid ""
+"This request has been refused. Contact the requester if you want to follow "
+"up."
+msgstr "您已拒绝签署该文件，如需继续请联系发起人。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "This request has no document to sign yet."
+msgstr "该请求还没有关联待签文件。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "This request has no sealed copy yet."
+msgstr "该请求还没有盖章文件。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid "This signature request cannot be signed in its current state."
+msgstr "该签名请求当前状态不可签署。"
+
+#. module: sign_community
+#: model:ir.model.fields.selection,name:sign_community.selection__sign_request__state__sent
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
+msgid "To Sign"
+msgstr "待签署"
+
+#. module: sign_community
+#: model_terms:ir.actions.act_window,help:sign_community.action_sign_template
+msgid ""
+"Upload the document to sign as a template, then create signature requests "
+"from it."
+msgstr "上传待签文件作为模板，之后可以基于模板批量发起签名请求。"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid ""
+"Uploaded by the requester. It is stamped on the sealing page added to the "
+"end of the signed file."
+msgstr "由发起方上传，签署时会印在合同末尾的电子盖章页上。"
+
+#. module: sign_community
+#: model:res.groups,name:sign_community.group_sign_user
+msgid "User"
+msgstr "用户"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.sign_body
+msgid "View the original document"
+msgstr "查看原始文件"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid "e.g. 2026 employment contract signature"
+msgstr "例如：2026 年度劳动合同签署"
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_form
+msgid "e.g. Anhui XX Co., Ltd."
+msgstr ""
+
+#. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_form
+msgid "e.g. Employment contract"
+msgstr "例如：劳动合同"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "signed.pdf"
+msgstr ""
