@@ -2,7 +2,7 @@
 # Part of Odoo Community Extension. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Sign (Community)',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.1.1',
     'category': 'Productivity/Sign',
     'summary': 'Online handwritten signature: templates, signing links and archived signature images',
     'description': """

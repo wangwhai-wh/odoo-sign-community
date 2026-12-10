@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261205\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 09:23+0000\n"
-"PO-Revision-Date: 2026-12-06 09:23+0000\n"
+"POT-Creation-Date: 2026-12-10 09:08+0000\n"
+"PO-Revision-Date: 2026-12-10 09:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -71,6 +71,13 @@ msgid "<span>Signed on</span>"
 msgstr ""
 
 #. module: sign_community
+#: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
+msgid ""
+"<strong>已签署，但未生成盖章件。</strong>\n"
+"                        源文件不是 PDF，或服务器缺少 pypdf；可点上方「Rebuild Sealed Copy」重试。"
+msgstr ""
+
+#. module: sign_community
 #. odoo-python
 #: code:addons/sign_community/models/sign_request.py:0
 msgid "A signed request cannot be cancelled."
@@ -93,6 +100,11 @@ msgid "Access rights for signature templates and signature requests"
 msgstr ""
 
 #. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: sign_community
 #: model:ir.model.fields,field_description:sign_community.field_sign_request__active
 #: model:ir.model.fields,field_description:sign_community.field_sign_template__active
 msgid "Active"
@@ -101,6 +113,17 @@ msgstr ""
 #. module: sign_community
 #: model_terms:ir.ui.view,arch_db:sign_community.view_sign_template_search
 msgid "Archived"
+msgstr ""
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "Attach the document to sign, or pick a template, before sending."
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_attachment_count
+msgid "Attachment Count"
 msgstr ""
 
 #. module: sign_community
@@ -229,14 +252,39 @@ msgid "File Name"
 msgstr ""
 
 #. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: sign_community
 #: model_terms:ir.ui.view,arch_db:sign_community.sign_body
 msgid "Handwritten signature"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__has_message
+msgid "Has Message"
 msgstr ""
 
 #. module: sign_community
 #: model:ir.model.fields,field_description:sign_community.field_sign_request__id
 #: model:ir.model.fields,field_description:sign_community.field_sign_template__id
 msgid "ID"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,help:sign_community.field_sign_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,help:sign_community.field_sign_request__message_has_error
+msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: sign_community
@@ -248,6 +296,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/sign_community/controllers/main.py:0
 msgid "Invalid signature image data, please sign again."
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_is_follower
+msgid "Is Follower"
 msgstr ""
 
 #. module: sign_community
@@ -268,6 +321,16 @@ msgid "Manager"
 msgstr ""
 
 #. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: sign_community
 #. odoo-python
 #: code:addons/sign_community/models/sign_request.py:0
 msgid "New"
@@ -282,6 +345,26 @@ msgstr ""
 #. odoo-python
 #: code:addons/sign_community/controllers/main.py:0
 msgid "No reason given"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,help:sign_community.field_sign_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,help:sign_community.field_sign_request__message_has_error_counter
+msgid "Number of messages with delivery error"
 msgstr ""
 
 #. module: sign_community
@@ -346,6 +429,11 @@ msgid "Purpose of the template, use cases, ..."
 msgstr ""
 
 #. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: sign_community
 #: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
 msgid "Rebuild Sealed Copy"
 msgstr ""
@@ -399,6 +487,11 @@ msgstr ""
 #. module: sign_community
 #: model:ir.model.fields,field_description:sign_community.field_sign_request__has_signed_file
 msgid "Sealed Copy"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,field_description:sign_community.field_sign_request__sealed_missing
+msgid "Sealed Copy Missing"
 msgstr ""
 
 #. module: sign_community
@@ -462,6 +555,21 @@ msgstr ""
 #. module: sign_community
 #: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_form
 msgid "Signature and Audit Trail"
+msgstr ""
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid ""
+"Signature request cancelled; its signing link no longer serves the document."
+msgstr ""
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid ""
+"Signature request sent to %(signer)s &lt;%(email)s&gt;. Signing link: "
+"%(link)s"
 msgstr ""
 
 #. module: sign_community
@@ -550,6 +658,14 @@ msgid "The access token must be unique."
 msgstr ""
 
 #. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid ""
+"The document is signed, but no sealed copy was generated: the source file "
+"must be a PDF and pypdf has to be installed on the server."
+msgstr ""
+
+#. module: sign_community
 #: model_terms:ir.ui.view,arch_db:sign_community.sign_body
 msgid "The requester cancelled this signature request."
 msgstr ""
@@ -610,6 +726,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:sign_community.selection__sign_request__state__sent
 #: model_terms:ir.ui.view,arch_db:sign_community.view_sign_request_search
 msgid "To Sign"
+msgstr ""
+
+#. module: sign_community
+#: model:ir.model.fields,help:sign_community.field_sign_request__sealed_missing
+msgid ""
+"True when the request is signed but the sealed copy could not be generated."
 msgstr ""
 
 #. module: sign_community

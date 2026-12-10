@@ -663,3 +663,27 @@ msgstr "例如：劳动合同"
 #: code:addons/sign_community/models/sign_request.py:0
 msgid "signed.pdf"
 msgstr ""
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "Attach the document to sign, or pick a template, before sending."
+msgstr "发送前请先上传待签署文件，或选择一个签署模板。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "Signature request cancelled; its signing link no longer serves the document."
+msgstr "签署请求已作废，其签署链接不再提供文件。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/controllers/main.py:0
+msgid "The document is signed, but no sealed copy was generated: the source file must be a PDF and pypdf has to be installed on the server."
+msgstr "文件已签署，但未生成盖章件：源文件必须是 PDF，且服务器需安装 pypdf。"
+
+#. module: sign_community
+#. odoo-python
+#: code:addons/sign_community/models/sign_request.py:0
+msgid "Signature request sent to %(signer)s &lt;%(email)s&gt;. Signing link: %(link)s"
+msgstr "签署请求已发送至 %(signer)s &lt;%(email)s&gt;，签署链接：%(link)s"
