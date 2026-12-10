@@ -52,6 +52,10 @@
                         <label for="name"/>
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
+                    <div class="alert alert-warning" role="alert" invisible="not sealed_missing">
+                        <strong>已签署，但未生成盖章件。</strong>
+                        源文件不是 PDF，或服务器缺少 pypdf；可点上方「Rebuild Sealed Copy」重试。
+                    </div>
                     <group>
                         <group>
                             <field name="subject" placeholder="e.g. 2026 employment contract signature"/>
@@ -106,6 +110,7 @@
                         </page>
                     </notebook>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>

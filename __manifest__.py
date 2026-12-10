@@ -2,7 +2,7 @@
 # Part of Odoo Community Extension. See LICENSE file for full copyright and licensing details.
 {
     'name': 'Sign (Community)',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'category': 'Productivity/Sign',
     'summary': 'Online handwritten signature: templates, signing links and archived signature images',
     'description': """
@@ -22,7 +22,7 @@ lightweight replacement:
     'author': 'wangwhai-wh',
     'website': 'https://github.com/wangwhai-wh/odoo-sign-community',
     'license': 'LGPL-3',
-    'depends': ['base', 'web'],
+    'depends': ['base', 'web', 'mail'],
     'data': [
         'security/sign_security.xml',
         'security/ir.access.csv',

@@ -12,6 +12,7 @@ from . import sign_pdf
 
 class SignRequest(models.Model):
     _name = 'sign.request'
+    _inherit = ['mail.thread']
     _description = 'Signature Request'
     _order = 'create_date desc, id desc'
     _check_company_auto = True
@@ -50,6 +51,9 @@ class SignRequest(models.Model):
     signed_filename = fields.Char(string='Signed Filename', readonly=True)
     signed_size = fields.Integer(string='Signed Size (bytes)', readonly=True)
     has_signed_file = fields.Boolean(string='Sealed Copy', compute='_compute_has_signed_file')
+    sealed_missing = fields.Boolean(
+        string='Sealed Copy Missing', compute='_compute_sealed_missing',
+        help='True when the request is signed but the sealed copy could not be generated.')
     signed_on = fields.Datetime(string='Signed on', readonly=True)
     signed_ip = fields.Char(string='Signed IP', readonly=True)
     refuse_reason = fields.Text(string='Refusal Reason', readonly=True)
@@ -69,6 +73,11 @@ class SignRequest(models.Model):
     def _compute_has_signed_file(self):
         for record in self:
             record.has_signed_file = bool(record.signed_datas)
+
+    @api.depends('state', 'signed_datas')
+    def _compute_sealed_missing(self):
+        for record in self:
+            record.sealed_missing = record.state == 'signed' and not record.signed_datas
 
     @api.depends('token')
     def _compute_sign_url(self):
@@ -111,7 +120,12 @@ class SignRequest(models.Model):
         for record in self:
             if record.state != 'draft':
                 raise UserError(_('Only draft signature requests can be sent.'))
+            if not record.datas:
+                raise UserError(_('Attach the document to sign, or pick a template, before sending.'))
             record.state = 'sent'
+            record.message_post(body=_(
+                'Signature request sent to %(signer)s &lt;%(email)s&gt;. Signing link: %(link)s',
+                signer=record.signer_name, email=record.signer_email or '-', link=record.sign_url))
         return True
 
     def action_cancel(self):
@@ -119,6 +133,7 @@ class SignRequest(models.Model):
             if record.state == 'signed':
                 raise UserError(_('A signed request cannot be cancelled.'))
             record.state = 'cancel'
+            record.message_post(body=_('Signature request cancelled; its signing link no longer serves the document.'))
         return True
 
     def action_reset_draft(self):

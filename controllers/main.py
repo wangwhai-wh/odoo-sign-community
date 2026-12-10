@@ -78,7 +78,12 @@ class SignCommunityController(http.Controller):
             'signed_on': fields.Datetime.now(),
             'signed_ip': request.httprequest.remote_addr or '',
         })
-        sign_request._generate_signed_file()
+        if not sign_request._generate_signed_file():
+            # Signing succeeded but the sealed copy could not be built (not a PDF,
+            # or pypdf missing). Say so instead of silently returning an unsealed file.
+            sign_request.message_post(body=_(
+                'The document is signed, but no sealed copy was generated: the source file must be a '
+                'PDF and pypdf has to be installed on the server.'))
         return self._render_page(sign_request)
 
     @http.route(['/sign/<string:token>/refuse'], type='http', auth='public', methods=['POST'], csrf=True)
@@ -100,6 +105,9 @@ class SignCommunityController(http.Controller):
         sign_request = self._get_sign_request(token)
         if not sign_request or not sign_request.datas:
             return request.not_found()
+        if sign_request.state == 'cancel':
+            # A cancelled request must not keep serving the contract to anyone holding the link.
+            return request.not_found()
         content = _binary(sign_request.datas)
         filename = sign_request.filename or 'document.pdf'
         mimetype = mimetypes.guess_type(filename)[0] or 'application/pdf'
@@ -114,6 +122,8 @@ class SignCommunityController(http.Controller):
         """The original file with the sealing page appended (fallback: the original)."""
         sign_request = self._get_sign_request(token)
         if not sign_request:
+            return request.not_found()
+        if sign_request.state == 'cancel':
             return request.not_found()
         if sign_request.signed_datas:
             content = _binary(sign_request.signed_datas)
